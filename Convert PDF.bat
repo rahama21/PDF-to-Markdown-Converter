@@ -1,3 +1,4 @@
+
 @echo off
 title PDF to Markdown Converter
 
@@ -10,16 +11,29 @@ echo.
 
 set /p "PDF_PATH=PDF Path: "
 
+set "PDF_PATH=%PDF_PATH:"=%"
+
 if not exist "%PDF_PATH%" (
     echo.
     echo ERROR: File not found.
     pause
-    exit /b
+    exit /b 1
 )
 
 echo.
-echo Converting...
+echo Converting PDF...
 
-for %%F in ("%PDF_PATH%") do markitdown "%PDF_PATH%" -o "%%~dpnF.md"
+for %%F in ("%PDF_PATH%") do (
+    markitdown "%PDF_PATH%" -o "%%~dpnF.md"
+)
+
+if errorlevel 1 (
+    echo.
+    echo Conversion failed.
+) else (
+    echo.
+    echo SUCCESS! Markdown file created.
+)
+
 echo.
 pause
